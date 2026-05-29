@@ -19,9 +19,7 @@
                 <a href="{{ route('productos.index') }}" class="hover:text-amber-300">
                     Productos
                 </a>
-                <a href="{{ route('productos.create') }}" class="hover:text-amber-300">
-                    Nuevo Producto
-                </a>
+                
             </div>
         </div>
     </nav>

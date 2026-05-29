@@ -67,14 +67,14 @@
                             </td>
 
                             <td class="px-4 py-3 text-right">
-                                <div class="flex justify-end gap-2">
+                                <div class="flex flex-wrap justify-end gap-2">
                                     <a href="{{ route('productos.show', $producto) }}"
-                                       class="text-blue-700 hover:underline">
+                                       class="inline-flex items-center justify-center rounded border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 shadow-sm transition hover:border-sky-300 hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-1">
                                         Ver
                                     </a>
 
                                     <a href="{{ route('productos.edit', $producto) }}"
-                                       class="text-amber-700 hover:underline">
+                                       class="inline-flex items-center justify-center rounded border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700 shadow-sm transition hover:border-amber-300 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-1">
                                         Editar
                                     </a>
 
@@ -85,7 +85,7 @@
                                         @method('DELETE')
 
                                         <button type="submit"
-                                                class="text-red-700 hover:underline">
+                                                class="inline-flex items-center justify-center rounded border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 shadow-sm transition hover:border-red-300 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-1">
                                             Eliminar
                                         </button>
                                     </form>
