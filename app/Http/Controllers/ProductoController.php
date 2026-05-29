@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProductoRequest;
 use App\Models\Categoria;
 use App\Models\Producto;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ProductoController extends Controller
@@ -28,11 +28,16 @@ class ProductoController extends Controller
         return view('productos.create', compact('categorias'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(ProductoRequest $request): RedirectResponse
     {
+        $data = $request->validated();
+        $data['disponible'] = $request->boolean('disponible');
+
+        $producto = Producto::create($data);
+
         return redirect()
-            ->route('productos.index')
-            ->with('success', 'Método store pendiente de validación.');
+            ->route('productos.show', $producto)
+            ->with('success', 'Producto registrado correctamente.');
     }
 
     public function show(Producto $producto): View
@@ -51,11 +56,16 @@ class ProductoController extends Controller
         return view('productos.edit', compact('producto', 'categorias'));
     }
 
-    public function update(Request $request, Producto $producto): RedirectResponse
+    public function update(ProductoRequest $request, Producto $producto): RedirectResponse
     {
+        $data = $request->validated();
+        $data['disponible'] = $request->boolean('disponible');
+
+        $producto->update($data);
+
         return redirect()
             ->route('productos.show', $producto)
-            ->with('success', 'Método update pendiente de validación.');
+            ->with('success', 'Producto actualizado correctamente.');
     }
 
     public function destroy(Producto $producto): RedirectResponse
